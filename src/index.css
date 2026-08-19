@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-charcoal: #08080a;
+  --bg-deep: #030305;
+  --bg-paper: #f9f5ed;
+  --text-parchment: #f7f3ea;
+  --text-gold: #eab308;
+  --text-gold-light: #fef08a;
+  --text-muted: #8e8e93;
+  --text-charcoal: #1c1917;
+  --border-gold: rgba(234, 179, 8, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-charcoal);
+  color: var(--text-parchment);
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Typography styles */
+.font-title {
+  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+}
+
+.font-poetry {
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+.font-ui {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Three.js Canvas Container */
+.webgl-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.webgl-canvas-container.pointer-interactive {
+  pointer-events: auto;
+}
+
+/* DOM Scene Overlays */
+.scenes-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.scene-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.scene-content {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  pointer-events: auto;
+}
+
+/* Hindi Poetry styling */
+.poetry-line {
+  line-height: 2.2;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.poetry-annotation {
+  font-family: 'Caveat', cursive;
+  color: var(--text-gold-light);
+  transform: rotate(-2deg);
+}
+
+/* Accessible Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .webgl-canvas-container {
+    opacity: 0.8;
+  }
+}
+
+/* Fallback for no-webgl */
+.no-webgl-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg-charcoal);
+  color: var(--text-parchment);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
